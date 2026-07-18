@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6ef">
+  <title>Есть один важный вопрос</title>
+  <style>
+    :root { --ink:#4b2438; --pink:#f2789b; --pink-dark:#d95078; --cream:#fff8f2; --gold:#f5c45c; --mint:#bbdecf; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100svh; color:var(--ink); font-family: Georgia, 'Times New Roman', serif; background:#fff6ef; overflow-x:hidden; }
+    .page { min-height:100svh; padding:24px 18px 30px; position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center; }
+    .blob { position:absolute; z-index:-2; border-radius:50%; filter:blur(1px); opacity:.8; }
+    .blob.one { width:190px; height:190px; background:#fbd6ba; left:-70px; top:72px; }
+    .blob.two { width:160px; height:160px; background:#cce8dc; right:-65px; bottom:100px; }
+    .spark { position:absolute; z-index:-1; color:#ef99a9; font-size:22px; animation:float 4s ease-in-out infinite; }
+    .s1 { top:8%; left:11%; } .s2 { top:23%; right:8%; animation-delay:-1.3s; } .s3 { bottom:13%; left:7%; animation-delay:-2.3s; }
+    .scene { width:min(100%, 410px); height:155px; margin:5px 0 5px; position:relative; }
+    .sun { width:92px; height:92px; background:#ffdc83; border-radius:50%; position:absolute; top:15px; left:50%; transform:translateX(-50%); box-shadow:0 0 0 13px #fff0c7; }
+    .table { position:absolute; width:175px; height:12px; background:#b86568; border-radius:50%; left:50%; bottom:33px; transform:translateX(-50%); box-shadow:0 4px 0 #934c59; }
+    .table:after { content:''; position:absolute; width:12px; height:42px; background:#a7525d; left:81px; top:9px; border-radius:0 0 8px 8px; }
+    .cup { position:absolute; bottom:48px; width:32px; height:21px; background:#ffe0dc; border:3px solid #b86568; border-radius:4px 4px 12px 12px; }
+    .cup:after { content:''; width:12px; height:12px; border:3px solid #b86568; border-left:0; border-radius:0 10px 10px 0; position:absolute; right:-13px; top:3px; }
+    .cup.left { left:calc(50% - 68px); } .cup.right { right:calc(50% - 55px); background:#fff2bb; }
+    .flowers { position:absolute; left:50%; bottom:43px; transform:translateX(-50%); width:22px; height:30px; background:#d7877c; border-radius:2px 2px 8px 8px; }
+    .flowers:before { content:'* *'; position:absolute; color:#f06d9a; font:bold 25px/15px Georgia,serif; white-space:pre; top:-21px; left:-12px; letter-spacing:-7px; }
+    .card { width:min(100%, 450px); background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.9); box-shadow:0 14px 40px rgba(129,57,80,.12); border-radius:8px; padding:27px 22px 24px; text-align:center; backdrop-filter:blur(7px); }
+    .eyebrow { margin:0 0 10px; font:600 12px/1.2 Arial,sans-serif; letter-spacing:1.3px; text-transform:uppercase; color:#bd6177; }
+    h1 { margin:0; font-size:clamp(30px, 8vw, 42px); line-height:1.04; font-weight:normal; }
+    .lead { margin:15px auto 22px; max-width:330px; font-size:17px; line-height:1.45; }
+    .choices { display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:left; margin:0 0 20px; }
+    label { display:grid; gap:6px; font:600 12px/1 Arial,sans-serif; color:#8b4d62; }
+    input { width:100%; border:1px solid #efd1d8; background:#fffdfa; color:var(--ink); border-radius:6px; padding:11px 9px; font:15px/1.1 Arial,sans-serif; outline:none; }
+    input:focus { border-color:#e87897; box-shadow:0 0 0 3px #fce1e8; }
+    .question { margin:4px 0 14px; font-size:22px; }
+    .buttons { min-height:63px; display:flex; justify-content:center; align-items:center; gap:12px; position:relative; }
+    button { border:0; border-radius:6px; min-height:48px; padding:0 20px; cursor:pointer; font:700 16px/1 Arial,sans-serif; transition:transform .18s ease, background .18s ease; }
+    #yes { background:var(--pink); color:white; box-shadow:0 5px 0 var(--pink-dark); } #yes:hover { transform:translateY(-2px); } #yes:active { transform:translateY(3px); box-shadow:0 2px 0 var(--pink-dark); }
+    #no { color:#805567; background:#ffe6dc; position:relative; white-space:nowrap; }
+    .note { min-height:20px; margin:17px 0 0; color:#bd6177; font-style:italic; font-size:14px; }
+    .success { display:none; padding:11px 4px 0; animation:appear .35s ease both; }
+    .success strong { display:block; font-size:25px; font-weight:normal; margin-bottom:7px; } .success p { margin:0; line-height:1.4; }
+    .success.show { display:block; } .form.hide { display:none; }
+    @keyframes float { 50% { transform:translateY(-9px) rotate(8deg); } } @keyframes appear { from { opacity:0; transform:translateY(7px); } }
+    @media (max-width:360px) { .page { padding-left:13px; padding-right:13px; } .card { padding:24px 16px 20px; } .scene { height:135px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="blob one"></div><div class="blob two"></div>
+    <span class="spark s1">&#9829;</span><span class="spark s2">&#10022;</span><span class="spark s3">&#9829;</span>
+    <div class="scene" aria-hidden="true"><div class="sun"></div><div class="cup left"></div><div class="cup right"></div><div class="flowers"></div><div class="table"></div></div>
+    <section class="card" aria-live="polite">
+      <div class="form" id="form">
+        <p class="eyebrow">маленькое приглашение</p>
+        <h1>Пойдём на свидание?</h1>
+        <p class="lead">Обещаю хорошую компанию, что-нибудь вкусное и немного счастливого времени вдвоём.</p>
+        <div class="choices">
+          <label>Когда?<input id="date" type="date" required></label>
+          <label>Во сколько?<input id="time" type="time" value="19:00" required></label>
+        </div>
+        <p class="question">Ты согласна?</p>
+        <div class="buttons" id="buttons"><button id="yes" type="button">Да, конечно!</button><button id="no" type="button">Неа</button></div>
+        <p class="note" id="note">Выбери день, который тебе нравится</p>
+      </div>
+      <div class="success" id="success"><strong>Ура, это свидание! &#9829;</strong><p id="details"></p></div>
+    </section>
+  </main>
+  <script>
+    const date = document.querySelector('#date');
+    const time = document.querySelector('#time');
+    const no = document.querySelector('#no');
+    const yes = document.querySelector('#yes');
+    const note = document.querySelector('#note');
+    const labels = ['Ты точно этого хочешь?', 'Эта кнопка очень стесняется...', 'А если подумать ещё чуточку?', 'Кажется, она решила сбежать'];
+    date.min = new Date().toISOString().slice(0, 10);
+    function escapeNo() {
+      const maxX = Math.max(90, window.innerWidth - 125);
+      const maxY = Math.max(80, window.innerHeight - 70);
+      no.style.position = 'fixed'; no.style.left = (18 + Math.random() * (maxX - 18)) + 'px'; no.style.top = (18 + Math.random() * (maxY - 18)) + 'px';
+      note.textContent = labels[Math.floor(Math.random() * labels.length)];
+    }
+    no.addEventListener('pointerenter', escapeNo); no.addEventListener('click', escapeNo); no.addEventListener('touchstart', escapeNo, { passive:true });
+    yes.addEventListener('click', () => {
+      if (!date.value || !time.value) { note.textContent = 'Сначала выбери удобные дату и время'; return; }
+      const chosen = new Date(date.value + 'T12:00:00').toLocaleDateString('ru-RU', { day:'numeric', month:'long' });
+      document.querySelector('#details').textContent = `Жду тебя ${chosen} в ${time.value}. Уже предвкушаю!`;
+      document.querySelector('#form').classList.add('hide'); document.querySelector('#success').classList.add('show');
+    });
+  </script>
+</body>
+</html>
