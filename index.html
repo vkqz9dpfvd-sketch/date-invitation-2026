@@ -41,6 +41,8 @@
     .success { display:none; padding:11px 4px 0; animation:appear .35s ease both; }
     .success strong { display:block; font-size:25px; font-weight:normal; margin-bottom:7px; } .success p { margin:0; line-height:1.4; }
     .success.show { display:block; } .form.hide { display:none; }
+    .telegram { display:inline-flex; align-items:center; justify-content:center; min-height:48px; margin-top:20px; padding:0 18px; border-radius:6px; background:#2aabee; color:white; box-shadow:0 5px 0 #1687c0; font:700 15px/1 Arial,sans-serif; text-decoration:none; transition:transform .18s ease; }
+    .telegram:hover { transform:translateY(-2px); } .telegram:active { transform:translateY(3px); box-shadow:0 2px 0 #1687c0; }
     @keyframes float { 50% { transform:translateY(-9px) rotate(8deg); } } @keyframes appear { from { opacity:0; transform:translateY(7px); } }
     @media (max-width:360px) { .page { padding-left:13px; padding-right:13px; } .card { padding:24px 16px 20px; } .scene { height:135px; } }
   </style>
@@ -63,7 +65,7 @@
         <div class="buttons" id="buttons"><button id="yes" type="button">Да, конечно!</button><button id="no" type="button">Неа</button></div>
         <p class="note" id="note">Выбери день, который тебе нравится</p>
       </div>
-      <div class="success" id="success"><strong>Ура, это свидание! &#9829;</strong><p id="details"></p></div>
+      <div class="success" id="success"><strong>Ура, это свидание! &#9829;</strong><p id="details"></p><a class="telegram" id="telegram" href="https://t.me/Mas1mov_1" target="_blank" rel="noopener">Сообщить в Telegram</a></div>
     </section>
   </main>
   <script>
@@ -72,8 +74,10 @@
     const no = document.querySelector('#no');
     const yes = document.querySelector('#yes');
     const note = document.querySelector('#note');
+    const telegram = document.querySelector('#telegram');
     const labels = ['Ты точно этого хочешь?', 'Эта кнопка очень стесняется...', 'А если подумать ещё чуточку?', 'Кажется, она решила сбежать'];
-    date.min = new Date().toISOString().slice(0, 10);
+    const today = new Date();
+    date.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
     function escapeNo() {
       const maxX = Math.max(90, window.innerWidth - 125);
       const maxY = Math.max(80, window.innerHeight - 70);
@@ -85,6 +89,8 @@
       if (!date.value || !time.value) { note.textContent = 'Сначала выбери удобные дату и время'; return; }
       const chosen = new Date(date.value + 'T12:00:00').toLocaleDateString('ru-RU', { day:'numeric', month:'long' });
       document.querySelector('#details').textContent = `Жду тебя ${chosen} в ${time.value}. Уже предвкушаю!`;
+      const message = `Я согласна на свидание! Выбираю ${chosen} в ${time.value}.`;
+      telegram.href = `https://t.me/Mas1mov_1?text=${encodeURIComponent(message)}`;
       document.querySelector('#form').classList.add('hide'); document.querySelector('#success').classList.add('show');
     });
   </script>
